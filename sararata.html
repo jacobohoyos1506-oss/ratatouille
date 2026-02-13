@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Will you be my Valentine Ratatouille?</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Segoe UI',sans-serif;
+}
+
+body{
+height:100vh;
+background:url("foto1.jpg") no-repeat center center/cover;
+display:flex;
+justify-content:center;
+align-items:center;
+overflow:hidden;
+}
+
+.overlay{
+position:absolute;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.5);
+}
+
+.container{
+position:relative;
+z-index:2;
+text-align:center;
+color:white;
+width:90%;
+max-width:500px;
+}
+
+h1{
+font-size:40px;
+margin-bottom:30px;
+text-shadow:0 0 20px rgba(255,255,255,0.8);
+}
+
+button{
+padding:12px 25px;
+margin:10px;
+font-size:16px;
+border:none;
+border-radius:30px;
+cursor:pointer;
+transition:0.3s;
+}
+
+.yes{ background:#ff4d6d; color:white; }
+.no{ background:white; color:#ff4d6d; position:absolute; }
+.option{ background:#ff99aa; color:white; }
+.back{ background:white; color:#ff4d6d; }
+
+button:hover{
+transform:scale(1.1);
+}
+
+.hidden{
+display:none;
+}
+
+.photo-section{
+margin-top:20px;
+}
+
+.photo-section img{
+width:100%;
+border-radius:20px;
+margin-bottom:15px;
+box-shadow:0 0 20px rgba(0,0,0,0.5);
+}
+
+.message{
+font-size:18px;
+background:rgba(0,0,0,0.6);
+padding:15px;
+border-radius:15px;
+}
+
+/* NUEVA SECCIÓN CARTA */
+.letter-box{
+margin-top:20px;
+background:rgba(0,0,0,0.6);
+padding:20px;
+border-radius:20px;
+font-size:18px;
+line-height:1.6;
+}
+</style>
+</head>
+
+<body>
+
+<audio id="musica" loop>
+  <source src="cancion.mp3" type="audio/mpeg">
+</audio>
+
+<div class="overlay"></div>
+
+<div class="container">
+
+<div id="main">
+<h1>Will you be my Valentine Ratatouille? ❤️</h1>
+<button class="yes" onclick="showOptions()">YES 💘</button>
+<button class="no" onmouseover="moveButton(this)">NO 😢</button>
+</div>
+
+<div id="options" class="hidden">
+<h1>Choose one 💕</h1>
+<button class="option" onclick="showPhoto(1)">Our Moment 1</button>
+<button class="option" onclick="showPhoto(2)">Our Moment 2</button>
+<button class="option" onclick="showPhoto(3)">Our Moment 3</button>
+
+<button class="option" onclick="showLetter()">
+💌 Read My Letter  
+<br>
+<span style="font-size:12px;">(This is the last surprise)</span>
+</button>
+
+</div>
+
+<div id="photo1" class="photo-section hidden">
+<img src="foto1.jpg.jpeg">
+<div class="message">loved this moment, the day of our best photo 📸✨</div>
+<button class="back" onclick="goBack()">⬅ Back</button>
+</div>
+
+<div id="photo2" class="photo-section hidden">
+<img src="foto2.jpg.jpeg">
+<div class="message">This was your favorite day, and we will always keep it in our memories 💖</div>
+<button class="back" onclick="goBack()">⬅ Back</button>
+</div>
+
+<div id="photo3" class="photo-section hidden">
+<img src="foto3.jpg.jpeg">
+<div class="message">It is also, and always will be, my best gift; how comforting it is to hug this teddy bear at night as if it were you 🧸💞</div>
+<button class="back" onclick="goBack()">⬅ Back</button>
+</div>
+
+<!-- CARTA -->
+<div id="letter" class="photo-section hidden">
+<div class="letter-box">
+
+You bring happiness to my worst moments. You are a girl who shines with joy, and I’ve always told you that ✨
+
+With you, I understand the most beautiful and real meaning of love that can exist. You are the most beautiful blessing God has sent me. You are the person who can make me happy with just one message 💌
+
+Just a few seconds looking at you makes my days better. You inspire me to be a better man every single day, and I thank you for showing me that people like you truly exist—people who teach the real meaning of love ❤️
+
+You don’t know how lucky I am to have you by my side. You came into my life and gave it a deeper meaning. There are many things waiting for us in the future, and I am the happiest man when I’m with you. I promise to make you the happiest woman in the world.
+
+I love you, and I will love you forever. My love for you has no end 💞 
+
+
+</div>
+
+<button class="back" onclick="goBack()">⬅ Back</button>
+</div>
+
+</div>
+
+<script>
+
+function showOptions(){
+document.getElementById("main").classList.add("hidden");
+document.getElementById("options").classList.remove("hidden");
+
+let audio = document.getElementById("musica");
+audio.play();
+}
+
+function showPhoto(num){
+document.getElementById("options").classList.add("hidden");
+document.getElementById("photo1").classList.add("hidden");
+document.getElementById("photo2").classList.add("hidden");
+document.getElementById("photo3").classList.add("hidden");
+document.getElementById("letter").classList.add("hidden");
+document.getElementById("photo"+num).classList.remove("hidden");
+}
+
+function showLetter(){
+document.getElementById("options").classList.add("hidden");
+document.getElementById("photo1").classList.add("hidden");
+document.getElementById("photo2").classList.add("hidden");
+document.getElementById("photo3").classList.add("hidden");
+document.getElementById("letter").classList.remove("hidden");
+}
+
+function goBack(){
+document.getElementById("photo1").classList.add("hidden");
+document.getElementById("photo2").classList.add("hidden");
+document.getElementById("photo3").classList.add("hidden");
+document.getElementById("letter").classList.add("hidden");
+document.getElementById("options").classList.remove("hidden");
+}
+
+function moveButton(button){
+let x = Math.random() * (window.innerWidth - 150);
+let y = Math.random() * (window.innerHeight - 100);
+button.style.left = x + "px";
+button.style.top = y + "px";
+}
+
+</script>
+
+</body>
+</html>
